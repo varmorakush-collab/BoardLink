@@ -3,7 +3,7 @@ package com.example.boardlink;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-import com.example.boardlink.models.Board;
+import com.example.boardlink.data.model.Board;
 
 public class BoardModelTest {
     @Test

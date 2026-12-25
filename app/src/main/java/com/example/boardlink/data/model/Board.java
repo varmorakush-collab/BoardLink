@@ -1,4 +1,4 @@
-package com.example.boardlink.models;
+package com.example.boardlink.data.model;
 
 public class Board {
     private String id;

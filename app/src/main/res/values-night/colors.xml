@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme 1: Carbon & Neon Rust (Dark Mode) -->
+    <color name="primary">#FF5722</color> <!-- Bright Neon Rust -->
+    <color name="secondary">#00E5FF</color> <!-- Electric Cyan -->
+    <color name="background">#1A1C23</color> <!-- Carbon / Graphite -->
+    <color name="surface">#23262D</color> <!-- Deep Metal -->
+
+    <!-- Text Colors -->
+    <color name="textPrimary">#FFFFFF</color>
+    <color name="textSecondary">#B0BEC5</color> <!-- Light Blue Grey -->
+
+    <!-- State Colors -->
+    <color name="success">#69F0AE</color>
+    <color name="error">#FF5252</color>
+</resources>

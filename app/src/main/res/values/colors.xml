@@ -2,4 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Theme 1: Carbon & Neon Rust (Light Mode) -->
+    <color name="primary">#E64A19</color> <!-- Neon Rust / Burnt Orange -->
+    <color name="secondary">#00B8D4</color> <!-- Cyan (Slightly darker for light mode) -->
+    <color name="background">#F0F3F4</color> <!-- Cool Bone White -->
+    <color name="surface">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="textPrimary">#1A1C23</color> <!-- Carbon Black -->
+    <color name="textSecondary">#607D8B</color> <!-- Titanium Grey -->
+
+    <!-- State Colors -->
+    <color name="success">#00C853</color>
+    <color name="error">#D50000</color>
 </resources>

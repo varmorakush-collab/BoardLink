@@ -1,3 +1,47 @@
 <resources>
     <string name="app_name">BoardLink</string>
+
+    <!-- General UI Strings -->
+    <string name="loading">Loading…</string>
+    <string name="retry">Retry</string>
+    <string name="no_data_available">No data available at the moment.</string>
+    <string name="an_error_occurred">An error occurred. Please try again.</string>
+
+    <!-- Splash -->
+    <string name="logo_desc">BoardLink Logo</string>
+    <string name="splash_tagline">Remote Hardware Access</string>
+
+    <!-- Auth/Forms -->
+    <string name="email_label">Email Address</string>
+    <string name="password_label">Password</string>
+    <string name="submit">Submit</string>
+    <string name="cancel">Cancel</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="create_dev_account">Create developer account</string>
+    <string name="already_have_account">Already have an account? Login</string>
+    <string name="create_account">Create Account</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+
+    <!-- Forgot Password -->
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_password_subtitle">Enter your email to receive a reset link</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="back_to_login">Back to Login</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Edit Profile</string>
+    <string name="save_changes">Save Changes</string>
+    <string name="name_label">Full Name</string>
+    <string name="phone_label">Phone Number</string>
+    <string name="logout">Logout</string>
+
+    <!-- Validation -->
+    <string name="error_invalid_email">Invalid email address</string>
+    <string name="error_invalid_password">Password must be at least 6 characters</string>
+    <string name="error_empty_field">This field cannot be empty</string>
+    <string name="error_invalid_phone">Invalid phone number</string>
 </resources>
