@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Padding & Margins -->
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_small">12sp</dimen>
+    <dimen name="text_normal">16sp</dimen>
+    <dimen name="text_subtitle">18sp</dimen>
+    <dimen name="text_heading">24sp</dimen>
+
+    <!-- UI Elements -->
+    <dimen name="corner_radius">8dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="input_height">55dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+</resources>

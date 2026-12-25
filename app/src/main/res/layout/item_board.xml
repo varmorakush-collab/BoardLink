@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/surface"
+    android:padding="@dimen/spacing_medium"
+    android:layout_marginBottom="@dimen/spacing_small">
+
+    <TextView
+        android:id="@+id/tvBoardName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.BoardLink.Subtitle"
+        android:text="Board Name" />
+
+    <TextView
+        android:id="@+id/tvBoardFamily"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.BoardLink.Normal"
+        android:textColor="@color/textSecondary"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:text="Board Family" />
+
+    <TextView
+        android:id="@+id/tvBoardStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/text_small"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:textStyle="bold"
+        android:textColor="@color/success"
+        android:text="Available" />
+</LinearLayout>

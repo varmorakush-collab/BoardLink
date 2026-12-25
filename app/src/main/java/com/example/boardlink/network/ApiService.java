@@ -1,6 +1,6 @@
 package com.example.boardlink.network;
 
-import com.example.boardlink.models.Board;
+import com.example.boardlink.data.model.Board;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.GET;

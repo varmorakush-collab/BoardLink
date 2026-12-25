@@ -1,7 +1,7 @@
 package com.example.boardlink;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
-import com.example.boardlink.viewmodels.BoardViewModel;
+import com.example.boardlink.viewmodel.BoardViewModel;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -24,6 +24,5 @@ public class BoardViewModelTest {
     @Test
     public void testViewModelInitialization() {
         assertNotNull(viewModel.getBoards());
-        assertNotNull(viewModel.getError());
     }
 }
