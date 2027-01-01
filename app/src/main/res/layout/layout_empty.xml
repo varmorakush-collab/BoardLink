@@ -9,12 +9,11 @@
 
     <!-- Note: Placeholder icon, ideally a vector drawable -->
     <ImageView
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:src="@android:drawable/ic_menu_info_details"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_empty_state"
         android:contentDescription="@string/no_data_available"
-        android:alpha="0.5"
-        app:tint="@color/textSecondary" />
+        android:alpha="0.8" />
 
     <TextView
         android:id="@+id/tvEmptyMessage"

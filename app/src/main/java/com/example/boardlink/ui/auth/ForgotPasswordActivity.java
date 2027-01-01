@@ -1,7 +1,6 @@
 package com.example.boardlink.ui.auth;
 
 import android.os.Bundle;
-import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.boardlink.R;
 import com.example.boardlink.utils.ValidationUtils;
+import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class ForgotPasswordActivity extends AppCompatActivity {
@@ -70,7 +70,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
                         Toast.makeText(this, "Password reset link sent to email.", Toast.LENGTH_LONG).show();
                         finish(); // Go back to login screen
                     } else {
-                        Toast.makeText(this, "Failed: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        Exception ex = task.getException();
+                        if (ex instanceof FirebaseNetworkException) {
+                            Toast.makeText(this, R.string.error_no_internet, Toast.LENGTH_LONG).show();
+                        } else {
+                            String msg = ex != null ? ex.getMessage() : "Unknown error";
+                            Toast.makeText(this, "Failed: " + msg, Toast.LENGTH_LONG).show();
+                        }
                     }
                 });
     }

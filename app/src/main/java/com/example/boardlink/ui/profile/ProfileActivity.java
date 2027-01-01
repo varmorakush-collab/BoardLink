@@ -1,8 +1,7 @@
 package com.example.boardlink.ui.profile;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -17,6 +16,8 @@ import com.example.boardlink.ui.auth.LoginActivity;
 import com.example.boardlink.utils.SessionManager;
 import com.example.boardlink.utils.ValidationUtils;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -25,13 +26,22 @@ public class ProfileActivity extends AppCompatActivity {
     private View layoutLoading;
     private LinearLayout layoutForm;
 
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private FirebaseUser currentUser;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+        currentUser = mAuth.getCurrentUser();
+
         initViews();
         setupClickListeners();
+        loadUserProfile();
     }
 
     private void initViews() {
@@ -42,11 +52,12 @@ public class ProfileActivity extends AppCompatActivity {
         etName = inputName.findViewById(R.id.etInput);
         tvNameError = inputName.findViewById(R.id.tvInputError);
 
-        // Email
+        // Email (read-only from Firebase Auth)
         View inputEmail = findViewById(R.id.inputEmail);
         TextView tvEmailLabel = inputEmail.findViewById(R.id.tvInputLabel);
         tvEmailLabel.setText(R.string.email_label);
         etEmail = inputEmail.findViewById(R.id.etInput);
+        etEmail.setEnabled(false);
         tvEmailError = inputEmail.findViewById(R.id.tvInputError);
 
         // Phone
@@ -58,11 +69,6 @@ public class ProfileActivity extends AppCompatActivity {
 
         layoutLoading = findViewById(R.id.layoutLoading);
         layoutForm = findViewById(R.id.layoutForm);
-
-        // Mock existing data
-        etName.setText("John Developer");
-        etEmail.setText("john@boardlink.com");
-        etPhone.setText("1234567890");
     }
 
     private void setupClickListeners() {
@@ -73,23 +79,53 @@ public class ProfileActivity extends AppCompatActivity {
         btnLogout.setOnClickListener(v -> logoutUser());
     }
 
+    private void loadUserProfile() {
+        if (currentUser == null) {
+            Toast.makeText(this, R.string.error_not_logged_in, Toast.LENGTH_LONG).show();
+            logoutUser();
+            return;
+        }
+
+        if (currentUser.getEmail() != null) {
+            etEmail.setText(currentUser.getEmail());
+        }
+
+        showLoading(true);
+        db.collection("Users").document(currentUser.getUid()).get()
+                .addOnSuccessListener(doc -> {
+                    showLoading(false);
+                    if (doc.exists()) {
+                        String name = doc.getString("name");
+                        String phone = doc.getString("phone");
+                        String email = doc.getString("email");
+                        if (name != null) etName.setText(name);
+                        if (phone != null) etPhone.setText(phone);
+                        if (email != null && !email.isEmpty()) etEmail.setText(email);
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    showLoading(false);
+                    Toast.makeText(this, "Failed to load profile: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+    }
+
     private void logoutUser() {
-        // Clear Firebase Auth
-        FirebaseAuth.getInstance().signOut();
-        
-        // Clear local session
+        mAuth.signOut();
         new SessionManager(this).logoutUser();
-        
-        // Go back to login screen
-        android.content.Intent intent = new android.content.Intent(ProfileActivity.this, LoginActivity.class);
-        intent.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
 
     private void saveProfile() {
+        if (currentUser == null) {
+            Toast.makeText(this, R.string.error_not_logged_in, Toast.LENGTH_LONG).show();
+            return;
+        }
+
         String name = etName.getText().toString().trim();
-        String email = etEmail.getText().toString().trim();
         String phone = etPhone.getText().toString().trim();
         boolean isValid = true;
 
@@ -103,26 +139,29 @@ public class ProfileActivity extends AppCompatActivity {
             isValid = false;
         }
 
-        if (!ValidationUtils.isValidEmail(email)) {
-            tvEmailError.setText(R.string.error_invalid_email);
-            tvEmailError.setVisibility(View.VISIBLE);
-            isValid = false;
-        }
-
         if (!ValidationUtils.isValidPhone(phone)) {
             tvPhoneError.setText(R.string.error_invalid_phone);
             tvPhoneError.setVisibility(View.VISIBLE);
             isValid = false;
         }
 
-        if (isValid) {
-            showLoading(true);
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                showLoading(false);
-                Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_LONG).show();
-                finish();
-            }, 1000);
+        if (!isValid) {
+            return;
         }
+
+        showLoading(true);
+        // Firestore rules allow users to update only their own "name" and "phone"
+        db.collection("Users").document(currentUser.getUid())
+                .update("name", name, "phone", phone)
+                .addOnSuccessListener(aVoid -> {
+                    showLoading(false);
+                    Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    showLoading(false);
+                    Toast.makeText(this, "Failed to update profile: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 
     private void showLoading(boolean isLoading) {

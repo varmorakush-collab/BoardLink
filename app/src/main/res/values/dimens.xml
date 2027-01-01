@@ -16,4 +16,7 @@
     <dimen name="button_height">48dp</dimen>
     <dimen name="input_height">55dp</dimen>
     <dimen name="icon_size">24dp</dimen>
+
+    <!-- for Bottom bar -->
+    <dimen name="bottom_bar">26dp</dimen>
 </resources>

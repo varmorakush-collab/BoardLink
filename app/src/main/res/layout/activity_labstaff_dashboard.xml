@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
+    android:fitsSystemWindows="true"
     tools:context=".ui.labstaff.LabStaffDashboardActivity">
 
     <!-- Header -->
@@ -15,33 +15,92 @@
         android:layout_alignParentTop="true"
         android:background="@color/surface"
         android:padding="@dimen/spacing_medium"
-        android:text="Lab Staff Dashboard"
+        android:text="@string/maintenance"
         android:textAppearance="@style/TextAppearance.BoardLink.Heading"
         android:elevation="4dp" />
 
-    <!-- Content Area (Empty State mapped here for now) -->
+    <!-- Controls: Summary + Search -->
+    <LinearLayout
+        android:id="@+id/layoutBoardControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tvHeader"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_medium"
+        android:paddingTop="@dimen/spacing_small">
+
+        <TextView
+            android:id="@+id/tvBoardSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:paddingHorizontal="@dimen/spacing_small"
+            android:paddingVertical="8dp"
+            android:textColor="@color/textPrimary"
+            android:textSize="@dimen/text_small"
+            android:textStyle="bold"
+            android:elevation="1dp"
+            android:layout_marginBottom="@dimen/spacing_small"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/etSearchBoard"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/input_height"
+            android:background="@color/surface"
+            android:hint="@string/search_boards_hint"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/spacing_medium"
+            android:elevation="2dp"
+            android:layout_marginBottom="4dp" />
+    </LinearLayout>
+
+    <!-- Content Area -->
     <FrameLayout
         android:id="@+id/containerContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/bottom_navigation"
-        android:layout_below="@+id/tvHeader">
+        android:layout_below="@+id/layoutBoardControls">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBoards"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="@dimen/spacing_small"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/layoutLoading"
+            layout="@layout/layout_loading"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
         <include
             android:id="@+id/layoutEmpty"
             layout="@layout/layout_empty"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/layoutError"
+            layout="@layout/layout_error"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
     </FrameLayout>
 
-    <!-- Bottom Navigation -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <!-- Custom Bottom Navigation -->
+    <include
         android:id="@+id/bottom_navigation"
+        layout="@layout/staff_bottom_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:background="@color/surface"
-        app:menu="@menu/menu_labstaff" />
+        android:layout_alignParentBottom="true" />
 
 </RelativeLayout>

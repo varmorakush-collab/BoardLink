@@ -31,4 +31,9 @@
         <item name="cornerRadius">@dimen/corner_radius</item>
         <item name="android:layout_height">@dimen/button_height</item>
     </style>
+
+    <!-- Custom Bottom Navigation Indicator to hide the default grey pill -->
+    <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
 </resources>

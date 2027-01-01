@@ -8,11 +8,10 @@
     android:padding="@dimen/spacing_large">
 
     <ImageView
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:src="@android:drawable/ic_dialog_alert"
-        android:contentDescription="@string/an_error_occurred"
-        app:tint="@color/error" />
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_error_state"
+        android:contentDescription="@string/an_error_occurred" />
 
     <TextView
         android:id="@+id/tvErrorMessage"

@@ -39,9 +39,70 @@
     <string name="phone_label">Phone Number</string>
     <string name="logout">Logout</string>
 
+    <!-- Boards -->
+    <string name="add_new_board">Add New Board</string>
+    <string name="board_name_label">Board Name</string>
+    <string name="board_family_label">Board Family (e.g. ESP32)</string>
+    <string name="board_protocol_label">Protocol (e.g. Wi-Fi, BLE)</string>
+    <string name="board_status_label">Initial Status</string>
+    <string name="save_board">Save Board</string>
+    <string name="board_protocol_value">Protocol: %1$s</string>
+    <string name="no_boards_available">No boards available.</string>
+    <string name="failed_to_load_boards">Failed to load boards: %1$s</string>
+    <string name="board_added_success">Board Added Successfully!</string>
+    <string name="failed_to_add_board">Failed to add board: %1$s</string>
+    <string name="error_no_internet">No internet connection. Please check your network and try again.</string>
+    <string name="error_firestore_timeout">Request timed out. Could not reach Firebase. Check internet/DNS and try again.</string>
+    <string name="error_not_logged_in">Session expired. Please login again.</string>
+    <string name="edit_board">Edit Board</string>
+    <string name="update_board">Update Board</string>
+    <string name="board_updated_success">Board Updated Successfully!</string>
+    <string name="failed_to_update_board">Failed to update board: %1$s</string>
+    <string name="change_status">Change Status</string>
+    <string name="delete_board">Delete Board</string>
+    <string name="delete_board_confirm">Are you sure you want to delete "%1$s"?</string>
+    <string name="board_deleted_success">Board Deleted Successfully!</string>
+    <string name="failed_to_delete_board">Failed to delete board: %1$s</string>
+    <string name="board_status_updated">Board status updated</string>
+    <string name="manage_users">Manage Users</string>
+    <string name="manage_boards">Manage Boards</string>
+    <string name="no_maintenance_boards">No boards in maintenance.</string>
+    <string name="reservations_coming_soon">Reservations feature coming soon.</string>
+    <string name="view_details">View Details</string>
+    <string name="board_details">Board Details</string>
+    <string name="archive_board">Archive Board</string>
+    <string name="board_archived_success">Board archived successfully!</string>
+    <string name="archive_board_confirm">Are you sure you want to archive "%1$s"?</string>
+    <string name="select_protocol">Select Protocol</string>
+    <string name="error_invalid_protocol">Please select a valid protocol (e.g. Wi-Fi, BLE, UART).</string>
+    <string name="error_duplicate_board">A board with this name and family already exists.</string>
+    <string name="search_boards_hint">Search by name, family or protocol…</string>
+    <string name="search_users_hint">Search user by email…</string>
+    <string name="board_summary_format">Total: %1$d  •  Available: %2$d  •  In-Use: %3$d  •  Maint.: %4$d</string>
+    <string name="filter_all">All</string>
+    <string name="filter_available">Available</string>
+    <string name="filter_in_use">In-Use</string>
+    <string name="filter_maintenance">Maint.</string>
+    <string name="board_details_format">Name: %1$s\nFamily: %2$s\nProtocol: %3$s\nStatus: %4$s\nBoard ID: %5$s\nCreated By: %6$s\nCreated: %7$s\nUpdated: %8$s</string>
+    <string name="delete">Delete</string>
+    <string name="archive">Archive</string>
+    <string name="close">Close</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <!-- Navigation Menus -->
+    <string name="boards">Boards</string>
+    <string name="users">Users</string>
+    <string name="profile">Profile</string>
+    <string name="reservations">Reservations</string>
+    <string name="maintenance">Maintenance</string>
+    <string name="tasks">Tasks</string>
+
     <!-- Validation -->
     <string name="error_invalid_email">Invalid email address</string>
     <string name="error_invalid_password">Password must be at least 6 characters</string>
     <string name="error_empty_field">This field cannot be empty</string>
     <string name="error_invalid_phone">Invalid phone number</string>
+
+
 </resources>

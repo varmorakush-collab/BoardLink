@@ -1,23 +1,53 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Check if the current requesting user has the "admin" role
+
+    // Check if the current requesting user exists and has the "admin" role
     function isAdmin() {
-      return get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'admin';
+      return request.auth != null
+        && exists(/databases/$(database)/documents/Users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Check if the current requesting user exists and has the "staff" role
+    function isStaff() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/Users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'staff';
     }
 
     match /Users/{userId} {
-      // 1. Users can read their own profile. Admins can read all profiles.
       allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
 
-      // 2. ONLY authenticated users can create their OWN initial profile with 'developer' role
-      // This prevents self-promotion during registration.
+      // Public signup can only create a developer account
       allow create: if request.auth != null
                     && request.auth.uid == userId
                     && request.resource.data.role == 'developer';
 
-      // 3. Only admins can update or delete users
-      allow update, delete: if request.auth != null && isAdmin();
+      // Users can edit only their own name & phone (cannot change role/status).
+      // Admins can update/delete any user.
+      allow update: if request.auth != null && (
+                      isAdmin()
+                      || (request.auth.uid == userId
+                          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone']))
+                    );
+      allow delete: if isAdmin();
+    }
+
+    // Week 2: Boards Collection
+    match /Boards/{boardId} {
+      // 1. All authenticated users (Admin, Staff, Developer) can read boards.
+      allow read: if request.auth != null;
+
+      // 2. Only Admins can create (with ownership) or delete a board.
+      allow create: if isAdmin()
+                    && request.resource.data.createdBy == request.auth.uid;
+      allow delete: if isAdmin();
+
+      // 3. Admins can update everything. Staff can ONLY update "status" and "updatedAt".
+      allow update: if isAdmin()
+                    || (isStaff()
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']));
     }
   }
 }
